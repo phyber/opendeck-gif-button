@@ -1,0 +1,34 @@
+{
+    "Name": "Gif",
+    "Author": "phyber",
+    "Version": "1.0.0",
+    "Category": "Media",
+    "Icon": "icons/icon",
+    "OS": [
+        {
+            "Platform": "linux"
+        }
+    ],
+    "CodePaths": {
+        "x86_64-unknown-linux-gnu": "gif-x86_64-unknown-linux-gnu"
+    },
+    "CodePathLin": "gif-x86_64-unknown-linux-gnu",
+    "Actions": [
+        {
+            "UUID": "io.github.phyber.opendeck.gif.gif",
+            "Name": "Gif Button",
+            "Icon": "icon",
+            "Tooltip": "An animated gif button",
+            "PropertyInspectorPath": "propertyInspector/pi.html",
+            "Controllers": [
+                "Keypad",
+                "Encoder"
+            ],
+            "States": [
+                {
+                    "Title": "0"
+                }
+            ]
+        }
+    ]
+}

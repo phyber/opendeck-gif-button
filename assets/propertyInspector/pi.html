@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script>
+            let update = () => {};
+
+            function connectOpenActionSocket(
+                inPort,
+                inPropertyInspectorUuid,
+                inRegisterEvent,
+                inInfo,
+                inActionInfo,
+            ) {
+                const websocket = new WebSocket("ws://localhost:" + inPort);
+                inActionInfo = JSON.parse(inActionInfo);
+
+                websocket.onopen = () => {
+                    websocket.send(JSON.stringify({
+                        event:inRegisterEvent,
+                        uuid: inPropertyInspectorUuid,
+                    }));
+                };
+
+                const path = document.getElementById("path");
+                path.value = inActionInfo.payload.settings.path ?? "";
+
+                //websocket.onmessage = (event) => {
+                //    const data = JSON.parse(event.data);
+
+                //    if (data.event == "didReceiveSettings") {
+                //        path.value = data.payload.settings.path ?? "";
+                //    }
+                //};
+
+                update = () => {
+                    websocket.send(JSON.stringify({
+                        context: inActionInfo.context,
+                        event: "setSettings",
+                        payload: {
+                            path: path.value,
+                        },
+                    }));
+                };
+            }
+
+            const connectElgatoStreamDeckSocket = connectOpenActionSocket;
+        </script>
+        <link rel="stylesheet" href="sdpi.css" />
+    </head>
+    <body>
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Path</div>
+            <input id="path" class="sdpi-item-value" style="font-family: monospace" oninput="update();" />
+            <label for="path"><span></span></label>
+        </div>
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Workaround</div>
+            <input id="workaround" class="sdpi-item-value" type="checkbox" oninput="update();" />
+            <label for="workaround"><span></span></label>
+        </div>
+    </body>
+</html>
